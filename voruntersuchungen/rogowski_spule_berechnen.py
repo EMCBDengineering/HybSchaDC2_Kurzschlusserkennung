@@ -12,13 +12,14 @@ equation_M = Eq(M, mu_0*l_m/(2 * pi) * sp.log((R_min + b)/R_min))
 
 # parameters
 values = {
-    di_dt : 5 * 1/(10**(-6)), # A/s
-    u : 2, # V
+    di_dt : 5 * Rational(1, 10**(-6)), # A/s
+    u : Rational(10, 10**3), # V
     N : 1, # 1
-    mu_0 : 4 * pi * 10**(-7), # H/m
-    R_min : Rational(1, 100), # m
-    b : Rational(10, 100) # m
+    mu_0 : 4 * pi * Rational(1, 10**7), # H/m
+    R_min : Rational(1, 10**3), # m
+    b : Rational(1, 10**3) # m
 }
+
 
 result = solve(
     [equation_u, equation_M],
@@ -31,6 +32,5 @@ solutions = [
     for sol in result
 ]
 
-print(result[0][l_m])
 
-print([x.evalf(4) for x in solutions])
+print("l_m =", [x.evalf(4) for x in solutions], "m")
